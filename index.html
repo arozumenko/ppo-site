@@ -3,27 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Air Defense</title>
+<title>My Air Defense — Defend Kharkiv</title>
+<meta name="description" content="First-person air defence game. Stand on a Kharkiv rooftop, shoot down missiles and drones, build your defence network, protect the city.">
+<link rel="icon" href="img/icon.png">
 <style>
+:root {
+  --bg: #080c14;
+  --text: #e0e0e0;
+  --accent: #d4a24a;
+  --accent2: #4ea8ff;
+  --dim: #667;
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; background: #0a0e17; color: #e8e8e8; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2em 1em; }
-h1 { font-size: 2.4em; letter-spacing: 0.04em; margin-bottom: 0.3em; }
-h1 span { color: #4ea8ff; }
-.sub { font-size: 1.1em; color: #99a; max-width: 480px; text-align: center; line-height: 1.5; margin-bottom: 2em; }
-.badge { display: inline-block; margin: 0.5em; }
-.badge img { height: 56px; }
-.links { margin-top: 2em; }
-.links a { color: #4ea8ff; text-decoration: none; margin: 0 1em; font-size: 0.95em; }
-.links a:hover { text-decoration: underline; }
-footer { margin-top: 3em; color: #556; font-size: 0.8em; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2em 1em;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('img/dawn.webp') center/cover no-repeat;
+  opacity: 0.35;
+  z-index: 0;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, var(--bg));
+  z-index: 1;
+}
+.hero > * { position: relative; z-index: 2; }
+.hero-icon { width: 120px; height: 120px; border-radius: 24px; margin-bottom: 1.5em; box-shadow: 0 8px 32px rgba(0,0,0,0.6); }
+.hero h1 { font-size: clamp(2em, 6vw, 3.6em); font-weight: 800; letter-spacing: 0.02em; }
+.hero h1 span { color: var(--accent); }
+.hero .tagline { font-size: clamp(1em, 2.5vw, 1.3em); color: #aab; max-width: 560px; margin: 0.8em auto 2em; }
+.cta { display: inline-flex; align-items: center; gap: 0.6em; background: var(--accent); color: #111; font-weight: 700; font-size: 1.05em; padding: 0.8em 2em; border-radius: 8px; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,162,74,0.4); }
+.cta-soon { background: #222; color: var(--dim); border: 1px solid #333; cursor: default; }
+.cta-soon:hover { transform: none; box-shadow: none; }
+
+/* Section */
+section { max-width: 1100px; margin: 0 auto; padding: 5em 1.5em; }
+.section-label { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75em; color: var(--accent); font-weight: 700; margin-bottom: 0.5em; }
+section h2 { font-size: clamp(1.6em, 4vw, 2.4em); font-weight: 700; margin-bottom: 1em; }
+
+/* Maps gallery */
+.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1em; }
+.map-card { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; }
+.map-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.map-card:hover img { transform: scale(1.05); }
+.map-card .label { position: absolute; bottom: 0; left: 0; right: 0; padding: 2em 1em 0.8em; background: linear-gradient(transparent, rgba(0,0,0,0.85)); font-weight: 600; font-size: 0.95em; }
+.map-card .label small { display: block; color: var(--dim); font-weight: 400; font-size: 0.85em; }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2em; margin-top: 1em; }
+.feat { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.8em 1.5em; }
+.feat h3 { font-size: 1.1em; margin-bottom: 0.4em; color: #fff; }
+.feat p { color: #99a; font-size: 0.92em; }
+
+/* Footer */
+footer { text-align: center; padding: 3em 1em; color: var(--dim); font-size: 0.8em; border-top: 1px solid rgba(255,255,255,0.06); }
+footer a { color: var(--accent2); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .maps { grid-template-columns: 1fr; }
+  section { padding: 3em 1em; }
+}
 </style>
 </head>
 <body>
-<h1>My <span>Air Defense</span></h1>
-<p class="sub">First-person air defence game. Stand on a Kharkiv rooftop, shoot down missiles and drones, build your defence network, protect the city.</p>
-<div class="links">
-<a href="privacy.html">Privacy Policy</a>
+
+<div class="hero">
+  <img class="hero-icon" src="img/icon.png" alt="My Air Defense icon">
+  <h1>My <span>Air Defense</span></h1>
+  <p class="tagline">Stand on a Kharkiv rooftop. Shoot down missiles and drones. Build your defence network. Protect the city.</p>
+  <a class="cta cta-soon" href="#">Coming soon on Google Play</a>
 </div>
-<footer>&copy; 2026</footer>
+
+<section>
+  <div class="section-label">The City</div>
+  <h2>Real streets of Kharkiv</h2>
+  <p style="color:#99a; max-width:640px; margin-bottom:2em;">Five maps built from OpenStreetMap data and real terrain heights. Landmarks are recognisable to anyone who has been there.</p>
+  <div class="maps">
+    <div class="map-card">
+      <img src="img/dawn.webp" alt="Dawn — residential district" loading="lazy">
+      <div class="label">Residential District<small>Dawn, the first point</small></div>
+    </div>
+    <div class="map-card">
+      <img src="img/kharkiv.webp" alt="Kharkiv — Nauky Avenue" loading="lazy">
+      <div class="label">23 Serpnia Avenue<small>Morning, the monument</small></div>
+    </div>
+    <div class="map-card">
+      <img src="img/gorka.webp" alt="Universytetska Hirka" loading="lazy">
+      <div class="label">Universytetska Hirka<small>Sunset, the cathedrals</small></div>
+    </div>
+    <div class="map-card">
+      <img src="img/hatob.webp" alt="KhNATOB opera theatre" loading="lazy">
+      <div class="label">KhNATOB Opera Theatre<small>Day, Sumska Street</small></div>
+    </div>
+    <div class="map-card">
+      <img src="img/derzhprom.webp" alt="Derzhprom" loading="lazy">
+      <div class="label">Derzhprom<small>Golden hour, Svobody Square</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Gameplay</div>
+  <h2>Defend the city</h2>
+  <div class="features">
+    <div class="feat">
+      <h3>Real threats</h3>
+      <p>Shahed drones, Kalibr and Kh-101 cruise missiles, Iskander and Kinzhal ballistics. Each flies differently, each demands a different weapon.</p>
+    </div>
+    <div class="feat">
+      <h3>Build your network</h3>
+      <p>Earn bonuses from kills. Place crewed ZU-23 turrets, NASAMS, IRIS-T and RBS-70 launchers on rooftops around you.</p>
+    </div>
+    <div class="feat">
+      <h3>Campaign &amp; endless</h3>
+      <p>Fight through five points of Kharkiv. Then defend them in endless mode, chasing your record.</p>
+    </div>
+    <div class="feat">
+      <h3>Co-op for two</h3>
+      <p>Share a room code with a friend and defend the city together. No account needed.</p>
+    </div>
+    <div class="feat">
+      <h3>VR ready</h3>
+      <p>Play with a headset for full immersion, or on a regular screen. Same game, your choice.</p>
+    </div>
+    <div class="feat">
+      <h3>Four languages</h3>
+      <p>Ukrainian, English, Chinese, Polish. Crew voices speak Ukrainian.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 &middot; <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
 </body>
 </html>
