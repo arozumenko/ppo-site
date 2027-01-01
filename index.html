@@ -54,6 +54,12 @@ body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg);
 .cta-soon { background: #222; color: var(--dim); border: 1px solid #333; cursor: default; }
 .cta-soon:hover { transform: none; box-shadow: none; }
 
+.get { display: flex; flex-wrap: wrap; gap: 0.8em; justify-content: center; }
+.note { margin-top: 1em; color: #aab; font-size: 0.9em; }
+.note a, .how a { color: var(--accent2); }
+.how { max-width: 680px; color: #aab; }
+.how li { margin: 0 0 0.6em 1.2em; }
+
 /* Section */
 section { max-width: 1100px; margin: 0 auto; padding: 5em 1.5em; }
 .section-label { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75em; color: var(--accent); font-weight: 700; margin-bottom: 0.5em; }
@@ -90,17 +96,25 @@ footer a:hover { text-decoration: underline; }
   <img class="hero-icon" src="img/icon.png" alt="My Air Defense icon">
   <h1>My <span>Air Defense</span></h1>
   <p class="tagline">Stand on a rooftop in a Ukrainian city under attack. Shoot down missiles and drones. Build your defence network. Protect the city.</p>
-  <a class="cta cta-soon" href="#">Coming soon on Google Play</a>
+  <div class="get">
+    <a class="cta" href="https://github.com/arozumenko/ppo-site/releases/latest/download/MyAirDefense-Windows.zip">Download for Windows</a>
+    <span class="cta cta-soon">Coming soon on Google Play</span>
+  </div>
+  <p class="note">Free beta, about 690 MB. <a href="#install">How to run it</a></p>
 </div>
 
 <section>
   <div class="section-label">First Campaign</div>
   <h2>Kharkiv</h2>
-  <p style="color:#99a; max-width:640px; margin-bottom:2em;">Five maps built from OpenStreetMap data and real terrain heights. Landmarks are recognisable to anyone who has been there. Kyiv, Dnipro, Odesa and Zaporizhzhia are next.</p>
+  <p style="color:#99a; max-width:640px; margin-bottom:2em;">Six maps, five of them built from OpenStreetMap data and real terrain heights. Landmarks are recognisable to anyone who has been there. Kyiv, Dnipro, Odesa and Zaporizhzhia are next.</p>
   <div class="maps">
     <div class="map-card">
       <img src="img/dawn.webp" alt="Dawn — residential district" loading="lazy">
       <div class="label">Residential District<small>Dawn, the first point</small></div>
+    </div>
+    <div class="map-card">
+      <img src="img/klochkivska.webp" alt="Klochkivska Street" loading="lazy">
+      <div class="label">Klochkivska<small>Morning, armoured columns on the road</small></div>
     </div>
     <div class="map-card">
       <img src="img/kharkiv.webp" alt="Kharkiv — Nauky Avenue" loading="lazy">
@@ -152,8 +166,19 @@ footer a:hover { text-decoration: underline; }
   </div>
 </section>
 
+<section id="install">
+  <div class="section-label">Beta</div>
+  <h2>How to run it</h2>
+  <ul class="how">
+    <li><b>Windows 10 or 11, 64-bit.</b> Unpack the archive and run My Air Defense.exe. The game is not signed yet, so Windows may show a blue warning: choose More info, then Run anyway.</li>
+    <li>A graphics card is recommended. If the game is slow, lower the picture quality in Settings.</li>
+    <li>To update, download the archive again. Your progress is kept.</li>
+  </ul>
+</section>
+
 <footer>
-  <p>&copy; 2026 &middot; <a href="privacy.html">Privacy Policy</a></p>
+  <p style="max-width:680px; margin:0 auto 1.2em; color:#99a;">This is a work of fiction. Characters and battles are invented, and any resemblance to real people is coincidental. Places and weapon names are real, but air defence positions, their capabilities and the course of battles are made up. Not affiliated with any armed forces, government body or weapons manufacturer.</p>
+  <p>&copy; 2026 &middot; Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; <a href="privacy.html">Privacy Policy</a></p>
 </footer>
 
 </body>
